@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GUARDRAIL — Single-family office. Principal capital only.</title>
+  <meta name="description" content="Guardrail is a single-family office operating an autonomous capital allocation system across digital assets, hard commodities, real estate, and frontier technology. Principal capital only. No outside money." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" /></noscript>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    /* ─── THEME TOKENS ─── */
+    [data-theme="light"] {
+      --bg: #FAFAF8;
+      --surface: #F3F3F0;
+      --elevated: #FFFFFF;
+      --border: #E2E1DC;
+      --border-h: #D0CFCA;
+      --green: #148A3E;
+      --green-dim: rgba(20,138,62,0.05);
+      --green-mid: rgba(20,138,62,0.15);
+      --amber: #B07A00;
+      --purple: #6D32D4;
+      --red: #DC2626;
+      --text: #1A1A1E;
+      --text-2: #47474F;
+      --text-3: #595962;
+      --text-4: #6E6E76;
+      --nav-bg: rgba(250,250,248,0.92);
+      --row-hover: #F5F5F2;
+      --shadow-card: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.02);
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.03);
+      --shadow-hover: 0 2px 8px rgba(0,0,0,0.04);
+      --logo-fg: #FFFFFF;
+      --sb-track: #FAFAF8;
+      --sb-thumb: #CDCDC8;
+      color-scheme: light;
+    }
+    [data-theme="dark"] {
+      --bg: #09090B;
+      --surface: #111113;
+      --elevated: #151517;
+      --border: #1C1C1F;
+      --border-h: #27272A;
+      --green: #22C55E;
+      --green-dim: rgba(34,197,94,0.07);
+      --green-mid: rgba(34,197,94,0.2);
+      --amber: #EAB308;
+      --purple: #A78BFA;
+      --red: #EF4444;
+      --text: #FAFAFA;
+      --text-2: #B9B9C2;
+      --text-3: #9696A0;
+      --text-4: #7E7E88;
+      --nav-bg: rgba(9,9,11,0.88);
+      --row-hover: #1A1A1E;
+      --shadow-card: 0 1px 3px rgba(0,0,0,0.25), 0 4px 16px rgba(0,0,0,0.2);
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.2);
+      --shadow-hover: 0 2px 12px rgba(0,0,0,0.3);
+      --logo-fg: #09090B;
+      --sb-track: #09090B;
+      --sb-thumb: #27272A;
+      color-scheme: dark;
+    }
+
+    /* ─── BASE ─── */
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+      font-size: 14px; line-height: 1.5; padding-bottom: 64px;
+      transition: background 0.4s ease, color 0.3s ease;
+    }
+    [data-theme="light"] ::selection { background: #148A3E; color: #FFF; }
+    [data-theme="dark"] ::selection { background: #22C55E; color: #09090B; }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--sb-track); }
+    ::-webkit-scrollbar-thumb { background: var(--sb-thumb); border-radius: 3px; }
+    a { text-decoration: none; color: inherit; transition: color 0.15s; }
+    .mono { font-family: 'IBM Plex Mono', monospace; }
+    .sans { font-family: 'IBM Plex Sans', sans-serif; }
+
+    .fi { opacity: 0; transform: translateY(14px); transition: opacity 0.5s ease, transform 0.5s ease; }
+    .fi.v { opacity: 1; transform: none; }
+
+    /* ─── NAV ─── */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      height: 52px; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 24px; background: var(--nav-bg); border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      transition: background 0.4s, border-color 0.4s;
+    }
+    .nav-l { display: flex; align-items: center; gap: 12px; }
+    .nav-l .logo {
+      width: 26px; height: 26px; border-radius: 5px; background: var(--green);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 15px; color: var(--logo-fg); line-height: 1;
+      transition: background 0.4s, color 0.4s;
+    }
+    .nav-l .name { font-size: 13px; font-weight: 600; color: var(--text); letter-spacing: -0.01em; }
+    .nav-l .sep { color: var(--text-4); margin: 0 2px; }
+    .nav-l .clock { font-size: 11px; color: var(--text-3); }
+    .nav-r { display: flex; gap: 2px; align-items: center; }
+    .nav-r a {
+      font-size: 13px; font-weight: 500; color: var(--text-2); padding: 6px 12px;
+      border-radius: 6px; transition: all 0.15s; cursor: pointer;
+    }
+    .nav-r a:hover { color: var(--text); background: var(--surface); }
+    .nav-r a.cta { color: var(--green); }
+    .nav-r a.cta:hover { background: var(--green-dim); }
+
+    .toggle-wrap { display: flex; align-items: center; margin-left: 14px; gap: 7px; }
+    .toggle-icon { font-size: 14px; color: var(--text-4); user-select: none; line-height: 1; transition: color 0.3s; }
+    [data-theme="light"] .toggle-icon:first-child { color: var(--amber); }
+    [data-theme="dark"] .toggle-icon:last-child { color: var(--amber); }
+    .toggle-btn {
+      position: relative; width: 36px; height: 20px; border-radius: 10px;
+      background: var(--border-h); cursor: pointer; border: none; padding: 0;
+      transition: background 0.3s; flex-shrink: 0;
+    }
+    .toggle-btn::after {
+      content: ''; position: absolute; top: 2px; left: 2px;
+      width: 16px; height: 16px; border-radius: 50%;
+      background: var(--elevated); transition: transform 0.3s cubic-bezier(0.4,0,0.2,1), background 0.3s;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+    [data-theme="dark"] .toggle-btn { background: var(--green); }
+    [data-theme="dark"] .toggle-btn::after { transform: translateX(16px); }
+
+    /* ─── LAYOUT ─── */
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    .hero { padding-top: 76px; padding-bottom: 48px; }
+
+    .status-bar {
+      display: flex; flex-wrap: wrap; gap: 12px 16px; padding: 10px 16px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 6px;
+      font-size: 12px; color: var(--text-3); margin-bottom: 40px; align-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .status-bar .dot { color: var(--green); }
+    .status-bar .sep { color: var(--text-4); }
+    .status-bar .ver { margin-left: auto; }
+
+    .cmd { font-size: 12px; color: var(--text-3); margin-bottom: 14px; }
+    .cursor-blink {
+      display: inline-block; width: 7px; height: 15px; background: var(--green);
+      vertical-align: middle; margin-left: 2px; animation: blink 1.06s step-end infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 48px); font-weight: 700; color: var(--text);
+      line-height: 1.15; letter-spacing: -0.03em; margin-bottom: 14px;
+    }
+    .hero h1 span { color: var(--green); }
+    .hero-desc { font-size: 15px; color: var(--text-2); line-height: 1.6; max-width: 540px; margin-bottom: 40px; }
+
+    .kpi {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+      background: var(--border); border-radius: 8px; overflow: hidden; box-shadow: var(--shadow-card);
+    }
+    .kpi-cell { background: var(--elevated); padding: 22px 20px; }
+    .kpi-label { font-size: 11px; color: var(--text-3); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 8px; }
+    .kpi-val { font-size: 28px; font-weight: 700; color: var(--text); letter-spacing: -0.03em; }
+    .kpi-sub { font-size: 12px; color: var(--text-4); margin-top: 4px; }
+
+    .sec { padding: 56px 0; }
+    .sec-label { font-size: 11px; font-weight: 600; color: var(--text-3); letter-spacing: 0.06em; text-transform: uppercase; margin: 0 0 20px; line-height: inherit; }
+    .sec-divider { height: 1px; background: var(--border); transition: background 0.4s; }
+
+    .table { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; box-shadow: var(--shadow-card); }
+    .t-head {
+      display: grid; grid-template-columns: 56px 1fr 1fr 110px 72px;
+      padding: 10px 16px; background: var(--surface); border-bottom: 1px solid var(--border);
+      font-size: 11px; color: var(--text-4); letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    .t-row {
+      display: grid; grid-template-columns: 56px 1fr 1fr 110px 72px;
+      padding: 14px 16px; align-items: center; border-bottom: 1px solid var(--border);
+      transition: background 0.12s; background: var(--elevated);
+    }
+    .t-row:last-child { border-bottom: none; }
+    .t-row:hover { background: var(--row-hover); }
+    .t-row .id { font-weight: 600; color: var(--text-3); font-size: 12px; }
+    .t-row .vname { font-weight: 500; color: var(--text); font-size: 14px; }
+    .t-row .tags { display: flex; gap: 5px; flex-wrap: wrap; }
+    .tag {
+      display: inline-block; padding: 2px 8px; background: var(--elevated);
+      border: 1px solid var(--border); border-radius: 4px;
+      font-size: 11px; color: var(--text-3); font-weight: 500;
+    }
+    .t-row .signal { font-size: 11px; font-weight: 600; letter-spacing: 0.03em; display: flex; align-items: center; gap: 6px; }
+    .t-row .weight { font-weight: 700; color: var(--text); text-align: right; font-size: 14px; }
+    .sig-dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+    .sig-green { color: var(--green); } .sig-green .sig-dot { background: var(--green); }
+    .sig-amber { color: var(--amber); } .sig-amber .sig-dot { background: var(--amber); }
+    .sig-purple { color: var(--purple); } .sig-purple .sig-dot { background: var(--purple); }
+
+    .subsectors {
+      margin-top: 12px; padding: 14px 18px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 8px;
+      display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13px; align-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .subsectors .sl { font-size: 11px; color: var(--text-4); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 600; }
+    .subsectors span:not(.sl) { color: var(--text-2); }
+
+    .thesis-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+      background: var(--border); border-radius: 8px; overflow: hidden; box-shadow: var(--shadow-card);
+    }
+    .thesis-card {
+      background: var(--elevated); padding: 28px 24px;
+      transition: background 0.15s, box-shadow 0.2s, transform 0.2s; cursor: default;
+    }
+    .thesis-card:hover { background: var(--surface); box-shadow: var(--shadow-hover); transform: translateY(-1px); }
+    .thesis-card .key { font-size: 11px; font-weight: 600; color: var(--green); letter-spacing: 0.04em; margin-bottom: 12px; text-transform: uppercase; }
+    .thesis-card h3 { font-size: 17px; font-weight: 600; color: var(--text); letter-spacing: -0.02em; margin-bottom: 8px; }
+    .thesis-card p { font-size: 14px; color: var(--text-2); line-height: 1.6; }
+
+    /* ─── SCHEDULE / CAL.COM ─── */
+    .sched-grid {
+      display: grid; grid-template-columns: 280px 1fr; gap: 24px; align-items: stretch;
+    }
+    .sched-side {
+      background: var(--elevated); border: 1px solid var(--border); border-radius: 8px;
+      padding: 24px; box-shadow: var(--shadow-card);
+    }
+    .sched-side .c-label { font-size: 11px; color: var(--text-3); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 600; margin-bottom: 8px; font-family: 'IBM Plex Mono', monospace; }
+    .sched-side h3 { font-size: 17px; font-weight: 600; color: var(--text); margin-bottom: 10px; letter-spacing: -0.02em; }
+    .sched-side p { font-size: 13px; color: var(--text-2); line-height: 1.6; margin-bottom: 16px; }
+    .sched-meta { font-size: 12px; color: var(--text-4); line-height: 2; font-family: 'IBM Plex Mono', monospace; margin-top: 12px; padding-top: 14px; border-top: 1px solid var(--border); }
+    .sched-meta .k { color: var(--text-3); }
+    .sched-meta .v { color: var(--text-2); }
+    .cal-frame {
+      position: relative;
+      background: var(--elevated); border: 1px solid var(--border); border-radius: 8px;
+      overflow: hidden; min-height: 640px; box-shadow: var(--shadow-card);
+    }
+    .cal-frame iframe { width: 100%; min-height: 640px; border: 0; display: block; }
+    .cal-fallback {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      padding: 24px; background: var(--elevated); z-index: 0;
+    }
+    .cal-fb-inner { max-width: 420px; text-align: center; }
+    .cal-fb-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 10px; letter-spacing: -.01em; }
+    .cal-fb-body { font-size: 13px; color: var(--text-2); line-height: 1.7; margin: 0; }
+    .cal-fb-body a { color: var(--green); border-bottom: 1px solid var(--green-mid); }
+    .cal-fb-body a:hover { opacity: .75; }
+
+    .contact-box {
+      padding: 36px 28px; border: 1px solid var(--border); border-radius: 8px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 24px; box-shadow: var(--shadow-card); background: var(--elevated);
+    }
+    .contact-box .c-label { font-size: 11px; color: var(--text-3); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 600; margin-bottom: 8px; }
+    .contact-box p { font-size: 14px; color: var(--text-2); margin-bottom: 16px; max-width: 400px; line-height: 1.6; }
+    .contact-box .email { font-size: 16px; font-weight: 600; color: var(--green); border-bottom: 1px solid var(--green-mid); padding-bottom: 2px; transition: opacity 0.15s; }
+    .contact-box .email:hover { opacity: 0.7; }
+    .contact-meta { font-size: 12px; color: var(--text-4); text-align: right; line-height: 2; }
+    .contact-meta .active { color: var(--green); font-weight: 600; }
+
+    .footer {
+      padding: 20px 0 28px; margin-top: 8px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11px; color: var(--text-4); transition: border-color 0.4s;
+    }
+    .footer .fl { display: flex; align-items: center; gap: 8px; }
+    .footer .fl .logo {
+      width: 20px; height: 20px; border-radius: 4px; background: var(--green);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 11px; color: var(--logo-fg); transition: background 0.4s, color 0.4s;
+    }
+
+    /* ─── TERMINAL BAR ─── */
+    .terminal-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
+      background: #0D0D0F; border-top: 1px solid #2A2A2E;
+      font-family: 'IBM Plex Mono', monospace;
+    }
+    .terminal-bar.expanded { border-top-color: #3A3A3E; }
+    .term-input-row { display: flex; align-items: center; height: 48px; padding: 0 20px; gap: 10px; }
+    .term-prompt { color: #22C55E; font-size: 13px; font-weight: 600; white-space: nowrap; flex-shrink: 0; }
+    .term-input {
+      flex: 1; background: none; border: none; outline: none;
+      color: #E4E4E7; font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px; caret-color: #22C55E;
+    }
+    .term-input::placeholder { color: #52525B; }
+    .term-hint { font-size: 11px; color: #52525B; white-space: nowrap; flex-shrink: 0; }
+    .term-hint kbd {
+      display: inline-block; padding: 1px 5px; background: #1C1C1F;
+      border: 1px solid #2A2A2E; border-radius: 3px;
+      font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #71717A;
+    }
+    .term-output {
+      max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease;
+      padding: 0 20px; font-size: 12px; line-height: 1.7; color: #A1A1AA;
+    }
+    .terminal-bar.expanded .term-output {
+      max-height: 280px; overflow-y: auto; padding: 12px 20px 16px;
+      border-top: 1px solid #2A2A2E;
+    }
+    .term-output::-webkit-scrollbar { width: 3px; }
+    .term-output::-webkit-scrollbar-thumb { background: #3A3A3E; border-radius: 2px; }
+    .term-line { margin-bottom: 3px; }
+    .term-line .t-cmd { color: #71717A; }
+    .term-line .t-g { color: #22C55E; }
+    .term-line .t-a { color: #EAB308; }
+    .term-line .t-p { color: #A78BFA; }
+    .term-line .t-r { color: #EF4444; }
+    .term-line .t-d { color: #52525B; }
+    .term-autocomplete {
+      position: absolute; bottom: 52px; left: 20px;
+      background: #1C1C1F; border: 1px solid #3A3A3E; border-radius: 6px;
+      padding: 6px 0; display: none; min-width: 240px;
+      box-shadow: 0 -4px 24px rgba(0,0,0,0.5);
+    }
+    .term-autocomplete.show { display: block; }
+    .term-ac-item {
+      padding: 6px 14px; font-family: 'IBM Plex Mono', monospace; font-size: 12px;
+      color: #A1A1AA; cursor: pointer; display: flex; justify-content: space-between; gap: 16px;
+    }
+    .term-ac-item:hover, .term-ac-item.active { background: rgba(255,255,255,0.05); color: #E4E4E7; }
+    .term-ac-item .ac-desc { color: #52525B; font-size: 11px; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      .kpi { grid-template-columns: repeat(2, 1fr); }
+      .sched-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav { padding: 0 16px; height: 48px; }
+      .nav-l .clock, .nav-l .sep:last-of-type { display: none; }
+      .nav-r a { font-size: 12px; padding: 5px 8px; }
+      .container { padding: 0 16px; }
+      .hero { padding-top: 68px; }
+      .status-bar { font-size: 11px; padding: 8px 12px; gap: 8px 12px; }
+      .status-bar .ver { display: none; }
+      .status-bar .sep:nth-of-type(n+3) { display: none; }
+      .status-bar > span:nth-child(n+7) { display: none; }
+      .hero h1 { font-size: clamp(24px, 7vw, 36px); }
+      .kpi { grid-template-columns: 1fr 1fr; }
+      .kpi-val { font-size: 24px; } .kpi-cell { padding: 16px 14px; }
+      .t-head { grid-template-columns: 44px 1fr 64px; font-size: 10px; padding: 8px 12px; }
+      .t-head > :nth-child(3), .t-head > :nth-child(4) { display: none; }
+      .t-row { grid-template-columns: 44px 1fr 64px; padding: 12px; }
+      .t-row .tags, .t-row .signal { display: none; }
+      .thesis-grid { grid-template-columns: 1fr; }
+      .contact-box { flex-direction: column; align-items: flex-start; padding: 24px 20px; }
+      .contact-meta { text-align: left; }
+      .subsectors { gap: 6px 14px; font-size: 12px; padding: 12px 14px; }
+      .term-hint { display: none; }
+      .term-input-row { padding: 0 14px; }
+      .term-output { padding-left: 14px; padding-right: 14px; }
+      .terminal-bar.expanded .term-output { padding: 10px 14px 14px; }
+      .term-autocomplete { left: 14px; }
+      .toggle-icon { display: none; }
+      .cal-frame, .cal-frame iframe { min-height: 560px; }
+    }
+    @media (max-width: 480px) {
+      .nav-r { gap: 0; } .nav-r a { font-size: 11px; padding: 4px 6px; }
+      .hero h1 { font-size: 24px; } .hero-desc { font-size: 14px; }
+      .kpi-val { font-size: 20px; } .kpi-label { font-size: 10px; }
+      .t-head { grid-template-columns: 1fr 56px; } .t-head > :first-child { display: none; }
+      .t-row { grid-template-columns: 1fr 56px; } .t-row .id { display: none; }
+    }
+  </style>
+
+  <script>
+    (function() {
+      var saved = localStorage.getItem('gr-theme');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+    // ─── Cal.com link: <handle>/<event-slug>. Edit when the handle changes. ───
+    window.CAL_LINK = 'guardrail/30min';
+  </script>
+</head>
+<body>
+
+  <header class="nav">
+    <div class="nav-l sans">
+      <div class="logo sans">G</div>
+      <span class="name">GUARDRAIL</span>
+      <span class="sep">&middot;</span>
+      <span class="clock mono" id="clock"></span>
+    </div>
+    <nav class="nav-r sans">
+      <a href="#overview">Overview</a>
+      <a href="#verticals">Verticals</a>
+      <a href="#thesis">Thesis</a>
+      <a href="#schedule" class="cta">Schedule</a>
+      <a href="#contact">Contact</a>
+      <div class="toggle-wrap">
+        <span class="toggle-icon">&#9788;</span>
+        <button class="toggle-btn" id="themeToggle" aria-label="Toggle dark mode"></button>
+        <span class="toggle-icon">&#9790;</span>
+      </div>
+    </nav>
+  </header>
+
+  <div class="container">
+    <section class="hero" id="overview">
+      <div class="status-bar mono fi">
+        <span><span class="dot">&#9679;</span> ACTIVE</span><span class="sep">|</span>
+        <span>Single-Family Office</span><span class="sep">|</span>
+        <span>Principal Capital Only</span><span class="sep">|</span>
+        <span>Horizon: 10Y+</span><span class="ver">v0.1.0</span>
+      </div>
+      <div class="fi" style="transition-delay:80ms">
+        <div class="cmd mono">$ guardrail --status<span class="cursor-blink"></span></div>
+        <h1 class="sans">From signal to settlement.<br><span>No human in the loop.</span></h1>
+        <p class="hero-desc sans">Guardrail is a single-family office operating an autonomous capital allocation system across digital assets, hard commodities, real estate, and frontier technology. Principal capital only. No investors, no LPs, no redemption gates.</p>
+      </div>
+      <div class="kpi fi" style="transition-delay:160ms">
+        <div class="kpi-cell"><div class="kpi-label mono">VERTICALS</div><div class="kpi-val sans">4</div><div class="kpi-sub mono">Asset classes</div></div>
+        <div class="kpi-cell"><div class="kpi-label mono">INCEPTION</div><div class="kpi-val sans">2017</div><div class="kpi-sub mono">Year founded</div></div>
+        <div class="kpi-cell"><div class="kpi-label mono">CAPITAL</div><div class="kpi-val sans">100%</div><div class="kpi-sub mono">Principal</div></div>
+        <div class="kpi-cell"><div class="kpi-label mono">HORIZON</div><div class="kpi-val sans">&infin;</div><div class="kpi-sub mono">No redemptions</div></div>
+      </div>
+    </section>
+
+    <div class="sec-divider"></div>
+
+    <section class="sec" id="verticals">
+      <h2 class="sec-label mono fi">VERTICALS</h2>
+      <div class="table fi" style="transition-delay:60ms">
+        <div class="t-head mono"><span>ID</span><span>Vertical</span><span>Tickers</span><span>Signal</span><span style="text-align:right">Weight</span></div>
+        <div class="t-row"><span class="id mono">DIG</span><span class="vname sans">Digital Assets</span><span class="tags"><span class="tag mono">BTC</span><span class="tag mono">SOL</span></span><span class="signal sig-green mono"><span class="sig-dot"></span>ACCUMULATE</span><span class="weight sans">30%</span></div>
+        <div class="t-row"><span class="id mono">MTL</span><span class="vname sans">Precious Metals</span><span class="tags"><span class="tag mono">XAU</span><span class="tag mono">XAG</span><span class="tag mono">XPT</span></span><span class="signal sig-amber mono"><span class="sig-dot"></span>HOLD</span><span class="weight sans">25%</span></div>
+        <div class="t-row"><span class="id mono">REA</span><span class="vname sans">Real Estate</span><span class="tags"><span class="tag mono">RES</span><span class="tag mono">COM</span><span class="tag mono">LND</span></span><span class="signal sig-green mono"><span class="sig-dot"></span>ACCUMULATE</span><span class="weight sans">25%</span></div>
+        <div class="t-row"><span class="id mono">TEC</span><span class="vname sans">Technology</span><span class="tags"><span class="tag mono">HTH</span><span class="tag mono">INS</span><span class="tag mono">DEF</span><span class="tag mono">AER</span><span class="tag mono">BIO</span><span class="tag mono">QTM</span></span><span class="signal sig-purple mono"><span class="sig-dot"></span>RESEARCH</span><span class="weight sans">20%</span></div>
+      </div>
+      <div class="subsectors fi" style="transition-delay:100ms">
+        <span class="sl mono">TEC subsectors:</span>
+        <span class="sans">Health-Tech</span><span class="sans">Insurance</span><span class="sans">Defence</span><span class="sans">Aerospace</span><span class="sans">Bio-Tech</span><span class="sans">Quantum</span>
+      </div>
+    </section>
+
+    <div class="sec-divider"></div>
+
+    <section class="sec" id="thesis">
+      <h2 class="sec-label mono fi">OPERATING THESIS</h2>
+      <div class="thesis-grid fi" style="transition-delay:60ms">
+        <div class="thesis-card"><div class="key mono">HARD_MONEY</div><h3 class="sans">Sound Money Renaissance</h3><p class="sans">BTC + XAU as twin monetary scarcity trades. Generational re-pricing of hard assets in a fiat debasement regime.</p></div>
+        <div class="thesis-card"><div class="key mono">INFRA_LAYER</div><h3 class="sans">Programmable Settlement</h3><p class="sans">Solana as the high-throughput execution layer for next-gen financial infrastructure and DePIN networks.</p></div>
+        <div class="thesis-card"><div class="key mono">REAL_YIELD</div><h3 class="sans">Tangible Compounding</h3><p class="sans">Income-producing real estate generating real yield with structural inflation hedging and tax-efficient compounding.</p></div>
+        <div class="thesis-card"><div class="key mono">DEEP_TECH</div><h3 class="sans">Frontier Technology</h3><p class="sans">Health-tech, defence, aerospace, bio-tech, insurance, and quantum &mdash; concentrated bets where deep domain creates edge.</p></div>
+      </div>
+    </section>
+
+    <div class="sec-divider"></div>
+
+    <section class="sec" id="schedule">
+      <h2 class="sec-label mono fi">SPEAK WITH US</h2>
+      <div class="sched-grid fi" style="transition-delay:60ms">
+        <aside class="sched-side">
+          <div class="c-label">30-minute intro</div>
+          <h3 class="sans">Speak with us.</h3>
+          <p class="sans">A 30-minute call for builders, researchers, and operators interested in what we do. No deck, no pitch — context, ideas, possible collaboration. Not for capital introductions.</p>
+          <div class="sched-meta">
+            <div><span class="k">DURATION:</span> <span class="v">30 min</span></div>
+            <div><span class="k">FORMAT:</span> <span class="v">Video / Phone</span></div>
+            <div><span class="k">TIMEZONE:</span> <span class="v">Auto-detected</span></div>
+            <div><span class="k">CONFIRMATION:</span> <span class="v">Immediate</span></div>
+          </div>
+        </aside>
+        <div class="cal-frame" id="cal-inline" role="region" aria-label="Schedule a 30-minute intro call">
+          <div class="cal-fallback" id="cal-fallback">
+            <div class="cal-fb-inner">
+              <div class="cal-fb-title sans">Embedded scheduler unavailable</div>
+              <p class="cal-fb-body sans">
+                The booking widget is blocked or still loading. You can book directly at
+                <a href="https://cal.com/guardrail/30min" target="_blank" rel="noopener">cal.com/guardrail/30min</a>
+                or email <a href="mailto:info@guardrail.fund">info@guardrail.fund</a>.
+              </p>
+            </div>
+          </div>
+          <noscript>
+            <iframe src="https://cal.com/guardrail/30min" title="Book a 30-minute meeting with Guardrail" loading="lazy"></iframe>
+          </noscript>
+        </div>
+      </div>
+    </section>
+
+    <div class="sec-divider"></div>
+
+    <section class="sec" id="contact">
+      <div class="contact-box fi">
+        <div>
+          <div class="c-label mono">Contact</div>
+          <p class="sans">We have no investors, no clients, no LPs, and no redemption gates. Inbound welcome for research collaborations, technology conversations, and notes from builders working on similar problems. Nothing else.</p>
+          <a href="mailto:info@guardrail.fund" class="email sans">info@guardrail.fund</a>
+        </div>
+        <div class="contact-meta mono">
+          <div>CAPITAL: <span class="active">PRINCIPAL ONLY</span></div>
+          <div>TYPE: RESEARCH / TECHNOLOGY</div>
+          <div>RESPONSE: 48H</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer sans">
+      <div class="fl"><div class="logo">G</div><span>GUARDRAIL</span></div>
+      <span>&copy; 2026 &middot; Not investment advice</span>
+    </footer>
+  </div>
+
+  <div class="terminal-bar" id="termBar">
+    <div class="term-autocomplete" id="termAC"></div>
+    <div class="term-output" id="termOut"></div>
+    <div class="term-input-row">
+      <span class="term-prompt">guardrail ~$</span>
+      <input type="text" class="term-input" id="termInput" placeholder="Type a command... try 'help' or 'book'" autocomplete="off" spellcheck="false" />
+      <span class="term-hint"><kbd>Tab</kbd> autocomplete &middot; <kbd>&uarr;&darr;</kbd> history &middot; <kbd>/</kbd> focus</span>
+    </div>
+  </div>
+
+  <!-- ─── Cal.com embed ─── -->
+  <script type="text/javascript">
+    // Cal.com lazy loader — initializes only when the schedule section
+    // enters the viewport, deferring third-party cookies and script work.
+    var calLoaded = false;
+    function syncCalTheme() {
+      if (!calLoaded) return;
+      var t = document.documentElement.getAttribute('data-theme');
+      try { Cal.ns.intro("ui", { theme: t }); } catch (e) {}
+    }
+    function loadCal() {
+      if (calLoaded) return; calLoaded = true;
+      (function (C, A, L) {
+        var p = function (a, ar) { a.q.push(ar); };
+        var d = C.document;
+        C.Cal = C.Cal || function () {
+          var cal = C.Cal; var ar = arguments;
+          if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; }
+          if (ar[0] === L) {
+            var api = function () { p(api, arguments); };
+            var namespace = ar[1]; api.q = api.q || [];
+            if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); }
+            else p(cal, ar);
+            return;
+          }
+          p(cal, ar);
+        };
+      })(window, "https://app.cal.com/embed/embed.js", "init");
+      Cal("init", "intro", { origin: "https://cal.com" });
+      Cal.ns.intro("inline", {
+        elementOrSelector: "#cal-inline",
+        calLink: window.CAL_LINK,
+        layout: "month_view"
+      });
+      Cal.ns.intro("ui", {
+        theme: document.documentElement.getAttribute('data-theme') || "auto",
+        cssVarsPerTheme: {
+          light: { "cal-brand": "#148A3E" },
+          dark:  { "cal-brand": "#22C55E" }
+        },
+        hideEventTypeDetails: false,
+        layout: "month_view"
+      });
+    }
+    (function () {
+      var sched = document.getElementById('schedule');
+      if (!sched || !('IntersectionObserver' in window)) { window.addEventListener('load', function () { setTimeout(loadCal, 2500); }); return; }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { loadCal(); io.disconnect(); } });
+      }, { rootMargin: '400px 0px' });
+      io.observe(sched);
+    })();
+  </script>
+
+  <script>
+    const toggle = document.getElementById('themeToggle');
+    function setTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      try { localStorage.setItem('gr-theme', t); } catch(e) {}
+      if (typeof syncCalTheme === 'function') syncCalTheme();
+    }
+    toggle.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      setTheme(next);
+    });
+    function getCurrentTheme() { return document.documentElement.getAttribute('data-theme'); }
+
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('v'); });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.fi').forEach(el => obs.observe(el));
+
+    function tick() {
+      const d = new Date();
+      document.getElementById('clock').textContent = d.toLocaleTimeString('en-GB', { hour12: false }) + ' LOCAL';
+    }
+    tick(); setInterval(tick, 1000);
+
+    const input = document.getElementById('termInput');
+    const output = document.getElementById('termOut');
+    const bar = document.getElementById('termBar');
+    const acBox = document.getElementById('termAC');
+    let history = [], histIdx = -1, acIdx = -1;
+
+    const commands = {
+      help: { desc: 'Show all commands', run: () => [
+        '<span class="t-g">Available commands:</span>','',
+        '  <span class="t-g">overview</span>     Navigate to overview',
+        '  <span class="t-g">verticals</span>    Navigate to verticals',
+        '  <span class="t-g">thesis</span>       Navigate to investment thesis',
+        '  <span class="t-g">schedule</span>     Navigate to scheduler',
+        '  <span class="t-g">contact</span>      Navigate to contact',
+        '  <span class="t-g">top</span>          Scroll to top','',
+        '  <span class="t-g">book</span>         Open Cal.com scheduler',
+        '  <span class="t-g">btc</span>          Bitcoin details',
+        '  <span class="t-g">sol</span>          Solana details',
+        '  <span class="t-g">xau</span>          Gold details',
+        '  <span class="t-g">xag</span>          Silver details',
+        '  <span class="t-g">xpt</span>          Platinum details',
+        '  <span class="t-g">tech</span>         Technology subsectors',
+        '  <span class="t-g">realestate</span>   Real estate details','',
+        '  <span class="t-g">light</span>        Switch to light mode',
+        '  <span class="t-g">dark</span>         Switch to dark mode',
+        '  <span class="t-g">ls</span>           List all sections',
+        '  <span class="t-g">status</span>       Fund status',
+        '  <span class="t-g">clear</span>        Clear terminal',
+        '  <span class="t-g">help</span>         This message',
+      ]},
+      overview:   { desc: 'Go to overview',   run: () => { nav('overview');   return ['<span class="t-d">→ Navigating to overview</span>']; }},
+      verticals:  { desc: 'Go to verticals',  run: () => { nav('verticals');  return ['<span class="t-d">→ Navigating to verticals</span>']; }},
+      thesis:     { desc: 'Go to thesis',     run: () => { nav('thesis');     return ['<span class="t-d">→ Navigating to thesis</span>']; }},
+      schedule:   { desc: 'Go to scheduler',  run: () => { nav('schedule');   return ['<span class="t-d">→ Navigating to scheduler</span>']; }},
+      book:       { desc: 'Open scheduler',   run: () => { nav('schedule');   return ['<span class="t-g">→ Opening scheduler. Pick a slot in the embed above.</span>']; }},
+      call:       { desc: 'Open scheduler',   run: () => { nav('schedule');   return ['<span class="t-g">→ Opening scheduler.</span>']; }},
+      contact:    { desc: 'Go to contact',    run: () => { nav('contact');    return ['<span class="t-d">→ Navigating to contact</span>']; }},
+      top:        { desc: 'Scroll to top',    run: () => { window.scrollTo({top:0,behavior:'smooth'}); return ['<span class="t-d">→ Scrolled to top</span>']; }},
+      light:      { desc: 'Light mode',       run: () => { setTheme('light'); return ['<span class="t-g">→ Switched to light mode</span>']; }},
+      dark:       { desc: 'Dark mode',        run: () => { setTheme('dark');  return ['<span class="t-g">→ Switched to dark mode</span>']; }},
+      ls:         { desc: 'List sections',    run: () => ['<span class="t-g">Sections:</span>','  overview      <span class="t-d">Fund overview & KPIs</span>','  verticals     <span class="t-d">Current allocation table</span>','  thesis        <span class="t-d">Investment thesis cards</span>','  schedule      <span class="t-d">30-min intro booking</span>','  contact       <span class="t-d">Inquiry details</span>']},
+      status:     { desc: 'Fund status',      run: () => ['<span class="t-g">FUND STATUS</span>','  Type:       Single-Family Office','  Capital:    Principal only','  LPs:        None — not accepting outside money','  Horizon:    Permanent','  Verticals:  4 (DIG, MTL, REA, TEC)','  Theme:      ' + getCurrentTheme(),'  Status:     <span class="t-g">● ACTIVE</span>']},
+      btc:        { desc: 'Bitcoin details',  run: () => { nav('verticals'); return ['<span class="t-g">BTC — Bitcoin</span>','  Vertical:   Digital Assets (DIG)','  Weight:     30% (shared w/ SOL)','  Signal:     <span class="t-g">● ACCUMULATE</span>','  Thesis:     Monetary scarcity network. Core position.']; }},
+      sol:        { desc: 'Solana details',   run: () => { nav('verticals'); return ['<span class="t-p">SOL — Solana</span>','  Vertical:   Digital Assets (DIG)','  Weight:     30% (shared w/ BTC)','  Signal:     <span class="t-g">● ACCUMULATE</span>','  Thesis:     High-throughput settlement layer. Infra bet.']; }},
+      xau:        { desc: 'Gold details',     run: () => { nav('verticals'); return ['<span class="t-a">XAU — Gold</span>','  Vertical:   Precious Metals (MTL)','  Weight:     25% (shared w/ XAG, XPT)','  Signal:     <span class="t-a">● HOLD</span>','  Thesis:     Monetary hedge. Generational store of value.']; }},
+      xag:        { desc: 'Silver details',   run: () => { nav('verticals'); return ['<span class="t-a">XAG — Silver</span>','  Vertical:   Precious Metals (MTL)','  Weight:     25% (shared w/ XAU, XPT)','  Signal:     <span class="t-a">● HOLD</span>','  Thesis:     Industrial + monetary dual demand.']; }},
+      xpt:        { desc: 'Platinum details', run: () => { nav('verticals'); return ['<span class="t-a">XPT — Platinum</span>','  Vertical:   Precious Metals (MTL)','  Weight:     25% (shared w/ XAU, XAG)','  Signal:     <span class="t-a">● HOLD</span>','  Thesis:     Supply-constrained. Industrial catalyst demand.']; }},
+      tech:       { desc: 'Technology subsectors', run: () => { nav('verticals'); return ['<span class="t-p">TEC — Technology Subsectors</span>','  Weight:     20%','  Signal:     <span class="t-p">● RESEARCH</span>','','  <span class="t-p">HTH</span>  Health-Tech       Early diagnostics, personalized medicine','  <span class="t-p">INS</span>  Insurance         Insurtech infrastructure, parametric models','  <span class="t-p">DEF</span>  Defence           Next-gen systems, cyber, autonomous','  <span class="t-p">AER</span>  Aerospace         Launch infra, satellite, space economy','  <span class="t-p">BIO</span>  Bio-Tech          Gene therapy, synthetic biology, CRISPR','  <span class="t-p">QTM</span>  Quantum           Quantum computing, cryptography, sensing']; }},
+      realestate: { desc: 'Real estate details', run: () => { nav('verticals'); return ['<span class="t-g">REA — Real Estate</span>','  Weight:     25%','  Signal:     <span class="t-g">● ACCUMULATE</span>','','  <span class="t-g">RES</span>  Residential       Income-generating, high-growth corridors','  <span class="t-g">COM</span>  Commercial        Yield-oriented, structural demand','  <span class="t-g">LND</span>  Land              Appreciation plays, development pipeline']; }},
+      clear:      { desc: 'Clear terminal',   run: () => { output.innerHTML = ''; bar.classList.remove('expanded'); return null; }},
+    };
+
+    function nav(id) { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+
+    function exec(raw) {
+      const cmd = raw.trim().toLowerCase();
+      if (!cmd) return;
+      history.unshift(cmd); histIdx = -1;
+      if (commands[cmd]) {
+        const lines = commands[cmd].run();
+        if (lines) {
+          output.innerHTML = '<div class="term-line"><span class="t-cmd">$ ' + esc(cmd) + '</span></div>' + lines.map(function(l){return '<div class="term-line">'+l+'</div>';}).join('') + '<div style="height:6px"></div>' + output.innerHTML;
+          bar.classList.add('expanded'); output.scrollTop = 0;
+        }
+      } else {
+        output.innerHTML = '<div class="term-line"><span class="t-cmd">$ ' + esc(cmd) + '</span></div><div class="term-line"><span class="t-r">Command not found:</span> ' + esc(cmd) + '. Type <span class="t-g">help</span> for available commands.</div><div style="height:6px"></div>' + output.innerHTML;
+        bar.classList.add('expanded'); output.scrollTop = 0;
+      }
+    }
+
+    function esc(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+    function getMatches(v) { if (!v) return []; var l = v.toLowerCase(); return Object.keys(commands).filter(function(k){return k.startsWith(l) && k !== l;}); }
+
+    function showAC(m) {
+      if (!m.length) { acBox.classList.remove('show'); acIdx = -1; return; }
+      acBox.innerHTML = m.map(function(x, i){ return '<div class="term-ac-item'+(i===acIdx?' active':'')+'" data-cmd="'+x+'"><span>'+x+'</span><span class="ac-desc">'+commands[x].desc+'</span></div>'; }).join('');
+      acBox.classList.add('show');
+      acBox.querySelectorAll('.term-ac-item').forEach(function(el){ el.addEventListener('mousedown', function(e){ e.preventDefault(); input.value = el.dataset.cmd; acBox.classList.remove('show'); input.focus(); }); });
+    }
+
+    input.addEventListener('input', function(){ acIdx = -1; showAC(getMatches(input.value)); });
+    input.addEventListener('keydown', function(e) {
+      var m = getMatches(input.value);
+      if (e.key === 'Tab') { e.preventDefault(); if (m.length===1){input.value=m[0];acBox.classList.remove('show');}else if(m.length>1){acIdx=(acIdx+1)%m.length;showAC(m);input.value=m[acIdx];} return; }
+      if (e.key === 'ArrowDown') { e.preventDefault(); if (m.length){acIdx=Math.min(acIdx+1,m.length-1);showAC(m);input.value=m[acIdx];} return; }
+      if (e.key === 'ArrowUp') { e.preventDefault(); if (acBox.classList.contains('show')&&acIdx>0){acIdx--;showAC(m);input.value=m[acIdx];}else{acBox.classList.remove('show');if(history.length){histIdx=Math.min(histIdx+1,history.length-1);input.value=history[histIdx];}} return; }
+      if (e.key === 'Enter') { acBox.classList.remove('show'); exec(input.value); input.value=''; return; }
+      if (e.key === 'Escape') { acBox.classList.remove('show'); if(bar.classList.contains('expanded'))bar.classList.remove('expanded'); return; }
+    });
+    document.addEventListener('click', function(e){ if(!e.target.closest('.terminal-bar'))acBox.classList.remove('show'); });
+    document.addEventListener('keydown', function(e){ if(e.key==='/'&&document.activeElement!==input){e.preventDefault();input.focus();} });
+  </script>
+
+</body>
+</html>

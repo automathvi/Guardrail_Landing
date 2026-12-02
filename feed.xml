@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Guardrail</title>
+    <link>https://guardrail.example.com</link>
+    <description>Notes from a one-person systematic trading operation. Feed is reserved; no items yet.</description>
+    <language>en-us</language>
+  </channel>
+</rss>
